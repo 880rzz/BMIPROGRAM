@@ -72,6 +72,43 @@ for (const path of pages) {
   }
   await page.close();
 }
+const featuredDates = [
+  '2026-12-06T17:00:00+01:00',
+  '2026-12-07T18:00:00+01:00',
+  '2026-12-13T15:00:00+01:00'
+];
+for (const path of ['/', '/en/', '/de/']) {
+  const page = await ctx.newPage();
+  const time = new Date('2026-12-03T08:00:00Z');
+  await page.clock.setFixedTime(time);
+  await page.goto(base + path, {waitUntil:'domcontentloaded'});
+  const view = () => page.evaluate(() => ({
+    urls: [...document.querySelectorAll('.hero-featured-item:not([hidden])')].map(a => a.pathname),
+    slots: [...document.querySelectorAll('.hero-featured-item:not([hidden]) time:not([hidden])')].map(t => t.dateTime),
+    calendar: getComputedStyle(document.querySelector('[data-featured-calendar]')).display !== 'none',
+    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+  }));
+  const initial = await view();
+  await page.clock.setFixedTime(new Date(featuredDates[0]));
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  const firstExpired = await view();
+  await page.clock.setFixedTime(new Date(featuredDates[1]));
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  const secondExpired = await view();
+  await page.clock.setFixedTime(new Date(featuredDates[2]));
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  const allExpired = await view();
+  if (initial.urls.join(',') !== '/event-details/narnia-nyomaban,/event-details/adventi-bazar-2026'
+    || initial.slots.join(',') !== featuredDates.join(',') || initial.calendar || initial.overflow > 2
+    || firstExpired.urls.length !== 2 || firstExpired.slots.join(',') !== featuredDates.slice(1).join(',')
+    || secondExpired.urls.join(',') !== '/event-details/adventi-bazar-2026'
+    || secondExpired.slots.join(',') !== featuredDates[2] || secondExpired.calendar
+    || allExpired.urls.length || allExpired.slots.length || !allExpired.calendar) {
+    console.error('FEATURED_EVENTS_E2E_FAIL',path,{initial,firstExpired,secondExpired,allExpired});
+    failed = true;
+  }
+  await page.close();
+}
 await browser.close();
 if (failed) process.exit(1);
 console.log('PASS: mobile browser E2E, original BMI hero artwork, five-program Hungarian-language floating menu, zero automatic third-party requests, zero client storage/cookies, trust disclosure and finder runtime.');
