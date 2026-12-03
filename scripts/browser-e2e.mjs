@@ -75,7 +75,8 @@ for (const path of pages) {
 const featuredDates = [
   '2026-12-06T17:00:00+01:00',
   '2026-12-07T18:00:00+01:00',
-  '2026-12-13T15:00:00+01:00'
+  '2026-12-13T15:00:00+01:00',
+  '2027-01-24T14:30:00+01:00'
 ];
 for (const path of ['/', '/en/', '/de/']) {
   const page = await ctx.newPage();
@@ -97,14 +98,20 @@ for (const path of ['/', '/en/', '/de/']) {
   const secondExpired = await view();
   await page.clock.setFixedTime(new Date(featuredDates[2]));
   await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  const decemberExpired = await view();
+  await page.clock.setFixedTime(new Date(featuredDates[3]));
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
   const allExpired = await view();
-  if (initial.urls.join(',') !== '/event-details/narnia-nyomaban,/event-details/adventi-bazar-2026'
+  const lolaUrl = '/event-details/lola-alomkepei-becsi-magyar-musical-tarsulat-mamut';
+  if (initial.urls.join(',') !== '/event-details/narnia-nyomaban,/event-details/adventi-bazar-2026,' + lolaUrl
     || initial.slots.join(',') !== featuredDates.join(',') || initial.calendar || initial.overflow > 2
-    || firstExpired.urls.length !== 2 || firstExpired.slots.join(',') !== featuredDates.slice(1).join(',')
-    || secondExpired.urls.join(',') !== '/event-details/adventi-bazar-2026'
-    || secondExpired.slots.join(',') !== featuredDates[2] || secondExpired.calendar
+    || firstExpired.urls.length !== 3 || firstExpired.slots.join(',') !== featuredDates.slice(1).join(',')
+    || secondExpired.urls.join(',') !== '/event-details/adventi-bazar-2026,' + lolaUrl
+    || secondExpired.slots.join(',') !== featuredDates.slice(2).join(',') || secondExpired.calendar
+    || decemberExpired.urls.join(',') !== lolaUrl
+    || decemberExpired.slots.join(',') !== featuredDates[3] || decemberExpired.calendar
     || allExpired.urls.length || allExpired.slots.length || !allExpired.calendar) {
-    console.error('FEATURED_EVENTS_E2E_FAIL',path,{initial,firstExpired,secondExpired,allExpired});
+    console.error('FEATURED_EVENTS_E2E_FAIL',path,{initial,firstExpired,secondExpired,decemberExpired,allExpired});
     failed = true;
   }
   await page.close();
