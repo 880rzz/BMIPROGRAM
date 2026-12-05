@@ -68,3 +68,7 @@ A partnerprogramok nem kapnak automatikus kiemelt rangot. A canonical programold
 ## Rollback
 
 Ha production regresszió történik, a legutóbbi ismert zöld SHA-ra kell visszaállni és újra lefuttatni a teljes release gate-et. Nem elegendő csak a GitHub Pages deploy sikerét ellenőrizni.
+
+## Külső oktatási programok
+
+Az eredeti 29 BMI- és partnerprogram mellett az AMAPED és a Wiener Ungarischer Schulverein hivatalos oktatási programjai a foglalkozáskatalógusban is megtalálhatók. A korosztályi ajánlás csak igazolt numerikus korosztálynál használ külső programot. Az órarendet és a részvételt a szervezőnél kell ellenőrizni: https://programvalaszto.magyariskola.at/external-education.json

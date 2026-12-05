@@ -1,3 +1,4 @@
+import './validate-external-education.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 function read(path){return fs.readFileSync(path,'utf8')}

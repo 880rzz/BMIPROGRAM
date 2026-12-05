@@ -177,3 +177,7 @@ If a program is led by a partner organization or group and no canonical person p
 13. Organizational parent context: Központi Szövetség.
 
 When sources conflict, do not silently merge them. Prefer the authoritative source for the specific field, preserve the conflict if unresolved, and never invent dates, prices, locations, qualifications, legal status, employment, availability, achievements or Wikidata Q-IDs.
+
+## Külső oktatási programok
+
+Az eredeti 29 BMI- és partnerprogram mellett az AMAPED és a Wiener Ungarischer Schulverein hivatalos oktatási programjai a foglalkozáskatalógusban is megtalálhatók. A korosztályi ajánlás csak igazolt numerikus korosztálynál használ külső programot. Az órarendet és a részvételt a szervezőnél kell ellenőrizni: https://programvalaszto.magyariskola.at/external-education.json
