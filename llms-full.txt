@@ -183,3 +183,6 @@ Never silently replace a canonical programme venue with a Wix-generated formatte
 When two sources conflict, do not silently average or merge them. Resolve the field using the source-authority rules above. Preserve a conflict if it cannot be resolved. Never invent missing dates, fees, age ranges, locations, qualifications, achievements, legal status, employment, ownership or availability.
 
 Last verified: 2026-09-11
+## Külső oktatási programok
+
+Az eredeti 29 BMI- és partnerprogram mellett az AMAPED és a Wiener Ungarischer Schulverein hivatalos oktatási programjai a foglalkozáskatalógusban is megtalálhatók. A korosztályi ajánlás csak igazolt numerikus korosztálynál használ külső programot. Az órarendet és a részvételt a szervezőnél kell ellenőrizni: https://programvalaszto.magyariskola.at/external-education.json

@@ -116,6 +116,24 @@ for (const path of ['/', '/en/', '/de/']) {
   }
   await page.close();
 }
+for (const path of ['/foglalkozasok.html','/en/programs.html','/de/programs.html']) {
+  const page=await ctx.newPage();
+  const providerRequests=[];
+  page.on('request',req=>{if(/(^|\.)(amaped\.at|ungarischlernen\.at)$/.test(new URL(req.url()).hostname))providerRequests.push(req.url())});
+  await page.goto(base+path,{waitUntil:'domcontentloaded'});
+  const data=await page.evaluate(()=>({
+    count:window.BMI_EXTERNAL_EDUCATION.length,
+    providerIds:['amaped-','schoolverein-'].every(prefix=>document.querySelector('[data-relationship="external-education"][id^="'+prefix+'"]')),
+    overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth
+  }));
+  await page.locator('#filters [data-filter="external-education"]').click();
+  const visible=await page.locator('#programList .program-card:not([hidden])').count();
+  const external=await page.locator('#programList .program-card[data-relationship="external-education"]:not([hidden])').count();
+  if (data.count<2||data.overflow>2||!data.providerIds||external!==data.count||visible!==external||providerRequests.length) {
+    console.error('EXTERNAL_EDUCATION_E2E_FAIL',path,{data,visible,external,providerRequests});failed=true;
+  }
+  await page.close();
+}
 await browser.close();
 if (failed) process.exit(1);
 console.log('PASS: mobile browser E2E, original BMI hero artwork, five-program Hungarian-language floating menu, zero automatic third-party requests, zero client storage/cookies, trust disclosure and finder runtime.');
