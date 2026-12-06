@@ -1,5 +1,16 @@
 # Bécsi Magyar Iskola – Foglalkozásválasztó
 
+## Magyar gyerekprogramok, foglalkozások és oktatás Bécsben
+A háromnyelvű Programválasztó a BMI, az AMAPED és a Bécsi Magyar Iskolaegyesület egymástól különálló kínálatát mutatja be. A városi lehetőségek külön szerepelnek; nyelvüket mindig a szervezőnél kell ellenőrizni.
+- Magyar útmutató: https://programvalaszto.magyariskola.at/
+- Deutsch: https://programvalaszto.magyariskola.at/de/
+- English: https://programvalaszto.magyariskola.at/en/
+- Programkatalógus és szervezői linkek: https://programvalaszto.magyariskola.at/foglalkozasok.html
+- Óvodás korúak foglalkozásai (nem óvodai férőhely): https://amaped.at/news/mese-zene-es-magyar-szo-ovodas-foglalkozasaink-becsben-es-becsen-kivul-a-2026-2027-es-tanevben/
+- Magyar–német óvodai csoport: https://komensky.at/kindergarten-informationen/
+- Általános iskola magyar–német oktatási iránnyal: https://schulgasse.schule.wien.at/schwerpunkte
+A BMI egyesületi keretben működő, kiegészítő oktatást nyújt. A Programválasztó nem kezel beiratkozást a Komenský óvodába vagy a Bunte Schule Währingbe. A részvétel, a szabad helyek és a díjak ügyében a szolgáltató aktuális tájékoztatása irányadó.
+
 Canonical program selector: https://programvalaszto.magyariskola.at/
 AI Knowledge Hub: https://programvalaszto.magyariskola.at/ai-knowledge.html
 Machine knowledge index: https://programvalaszto.magyariskola.at/knowledge-index.json
@@ -94,7 +105,7 @@ Interpretation rule: "komplex beszédfejlesztés / comprehensive speech developm
 Known current language-program cluster includes Borsófőzde, the BMI preschool groups in Vienna and Baden, Magyar Iskola Badenben, Aspern and Seestadt Hungarian-language teaching, and the Schwedenplatz Hungarian-language groups. Use current program data for exact age, weekday, time, venue, teacher and registration facts.
 
 ## Program recommendation model
-A Foglalkozásválasztó 29 aktuális, 2026/27-es BMI- és partnerprogramot kezel. The Program Selector is the canonical normalized source for program discovery.
+A BMI alapajánlói rétege 29 aktuális, 2026/27-es BMI- és partnerprogramot kezel. The Program Selector is the canonical normalized source for program discovery.
 
 Every program must be interpreted through the following chain:
 1. audience / age eligibility;

@@ -51,7 +51,7 @@ assert(home.includes('<div class="hero-mark"><img src="logo.png" alt="Bécsi Mag
 assert(home.includes('<span class="hero-school-name">Bécsi Magyar Iskola</span>'),'Hero school name missing.');
 assert(home.includes('<span class="hero-founded headline-accent">alapítva 1987</span>'),'Accent founding label missing.');
 assert(home.includes('<span class="eyebrow">2026 / 2027-es tanév</span>'),'School-year label missing from hero identity.');
-assert(home.includes('Segítünk megtalálni<br><strong>a megfelelő programot</strong>'),'Hungarian-language H1 contract missing.');
+assert(home.includes('Magyar gyerekprogramok<br> <strong>és foglalkozások Bécsben</strong>'),'Hungarian-language H1 contract missing.');
 
 // Editorial emphasis across pages.
 for(const {path,html} of pages){

@@ -1,0 +1,13 @@
+.discovery-guide{padding-block:clamp(1.75rem,4vw,3rem)}
+.discovery-links,.discovery-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.discovery-links{margin-block:1.15rem 1.6rem}
+.discovery-links a,.discovery-answer{display:block;border:1px solid #d5dad3;border-radius:.625rem;padding:1rem;overflow-wrap:anywhere}
+.discovery-links a{font-weight:650;line-height:1.4}
+.discovery-answer{scroll-margin-top:6rem}
+.discovery-answer h3{margin:0 0 .45rem;font-size:1.06rem;line-height:1.4}
+.discovery-answer p{margin:.5rem 0 0}
+.discovery-sources{font-size:.875rem;line-height:1.5}
+.discovery-source{margin-top:1rem}
+.discovery-source p{margin:.3rem 0}
+.discovery-guide a{text-decoration:underline;text-underline-offset:.18em}
+@media (max-width:760px){.discovery-links,.discovery-answers{grid-template-columns:minmax(0,1fr);gap:.65rem}}

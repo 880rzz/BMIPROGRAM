@@ -96,3 +96,40 @@ for(const [path,city] of [['index.html','foglalkozasok.html'],['de/index.html','
  assert(lead?.includes('Bécsi Magyar Iskola')&&lead?.includes('AMAPED')&&/Iskolaegyesület|Schulverein/.test(lead),path+': all three providers must be named');
  assert(links?.includes('href="'+city+'#varosi-programok"')&&links?.includes('href="'+educationArticle+'" hreflang="hu"'),path+': curated city and editorial links required');
 }
+
+{
+ const routeRoot='https://programvalaszto.magyariskola.at/';
+ const homeFiles=['index.html','de/index.html','en/index.html'];
+ const catalogueFiles=['foglalkozasok.html','de/programs.html','en/programs.html'];
+ const publicFiles=[...homeFiles,...catalogueFiles];
+ const localeHrefs=['','de/','en/'];
+ const sourceLinks=["https://amaped.at/tanfolyamok/","https://ungarischlernen.at/","https://amaped.at/news/mese-zene-es-magyar-szo-ovodas-foglalkozasaink-becsben-es-becsen-kivul-a-2026-2027-es-tanevben/","https://komensky.at/kindergarten-informationen/","https://schulgasse.schule.wien.at/schwerpunkte","https://www.wien.gv.at/bildung/kindergarten"];
+ const fragments=[["esemenyek","nyelv","oktatas"],["veranstaltungen","ungarischkurse","bildung"],["events","hungarian-classes","education"]];
+ const sitemapBody=read('sitemap.xml');
+ const titles=new Set();
+ publicFiles.forEach((file,i)=>{
+   const contents=read(file);
+   const part=i<3?localeHrefs[i]:file;
+   assert((contents.match(/<h1(?:\s|>)/g)||[]).length===1,`Single heading required: ${file}`);
+   assert(contents.includes(`<link rel="canonical" href="${routeRoot}${part}">`),`Unexpected canonical: ${file}`);
+   assert(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemapBody.split(`<loc>${routeRoot}${part}</loc>`)[1]?.split('</url>')[0]||''),`Missing or stale family-guide sitemap entry: ${file}`);
+   const pageTitle=contents.match(/<title>([^<]+)<\/title>/)?.[1];
+   assert(pageTitle&&!titles.has(pageTitle),`Missing or duplicated title: ${file}`);
+   titles.add(pageTitle);
+   const blocks=[...contents.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([,raw])=>JSON.parse(raw));
+   assert(blocks.length&&blocks.every(b=>(b['@graph']||[b]).every(o=>!Array.isArray(o['@type'])||!o['@type'].includes('School'))),`Supplementary education is not full-time school: ${file}`);
+   assert(contents.includes('href="/gdpr-ai-trust.html"'),`Missing linked trust notice: ${file}`);
+   if(i<3){
+     const rootTails=['','de/','en/',''];
+     ['hu-AT','de-AT','en','x-default'].forEach((locale,j)=>assert(contents.includes(`hreflang="${locale}" href="${routeRoot}${rootTails[j]}"`),`Missing cross-language route on ${file}: ${locale}`));
+     assert(contents.includes('discovery-guide.css'),`Missing responsive guide CSS: ${file}`);
+     fragments[i].forEach(id=>assert(contents.includes(`id="${id}"`)&&contents.includes(`href="#${id}"`),`Unreachable guide section ${id}: ${file}`));
+     sourceLinks.forEach(link=>assert(contents.includes(`href="${link}"`),`Missing evidence link: ${file} (${link})`));
+   } else {
+     const catalogTails=catalogueFiles.concat(catalogueFiles[0]);
+     ['hu-AT','de-AT','en','x-default'].forEach((locale,j)=>assert(contents.includes(`hreflang="${locale}" href="${routeRoot}${catalogTails[j]}"`),`Missing cross-language catalogue on ${file}: ${locale}`));
+   }
+ });
+ assert(!/<loc>[^<]+\.(?:jsonld|json|txt)<\/loc>/.test(sitemapBody),'Machine resources must stay discoverable via HTML/text, not the page sitemap.');
+ console.log('PASS: Vienna family guide, direct provider evidence, canonical metadata, locale parity and trust navigation.');
+}
