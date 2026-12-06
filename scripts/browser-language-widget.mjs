@@ -70,6 +70,46 @@ try {
     await context.close();
   }
 
+  for (const width of [320, 390, 768, 1440, 1920]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 } });
+    for (const path of ['/', '/de/', '/en/', '/foglalkozasok.html', '/de/programs.html', '/en/programs.html', '/gdpr-ai-trust.html', '/ai-knowledge.html']) {
+      const current = await context.newPage();
+      const external = [];
+      const errors = [];
+      current.on('pageerror', e => errors.push(e.message));
+      current.on('request', request => {
+        const url = new URL(request.url());
+        if (url.origin !== origin && url.protocol.startsWith('http')) external.push(request.url());
+      });
+      const response = await current.goto(base + path, { waitUntil: 'networkidle' });
+      assert.equal(response.status(), 200, path);
+      assert.equal(await current.locator('h1').count(), 1, path);
+      if (['/', '/de/', '/en/'].includes(path)) {
+        const links = current.locator('.discovery-links a');
+        assert.equal(await links.count(), 3, path);
+        for (const link of await links.all()) {
+          const hash = await link.getAttribute('href');
+          await link.focus();
+          await link.press('Enter');
+          assert.equal(new URL(current.url()).hash, hash);
+          assert.equal(await current.locator(hash).isVisible(), true);
+        }
+        assert.equal(
+          await current.locator('.discovery-guide').evaluate(section => [...section.querySelectorAll('.discovery-answer,.discovery-links a')].every(el => {
+            const rect = el.getBoundingClientRect();
+            return rect.left >= 0 && rect.right <= innerWidth + 1;
+          })),
+          true, path + ' guide must fit the viewport at ' + width
+        );
+      }
+      assert.deepEqual(errors, [], path + ' browser errors');
+      assert.deepEqual(external, [], path + ' unsolicited third-party requests before consent');
+      await current.close();
+    }
+    await context.close();
+    console.log('Family guide and default privacy', width, 'px · 8 routes OK');
+  }
+
   const page = await browser.newPage();
   await page.route('**/external-education.json', route => route.fulfill({ status: 503 }));
   await page.goto(base + '/gyik.html', { waitUntil: 'domcontentloaded' });

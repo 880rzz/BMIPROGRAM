@@ -1,5 +1,16 @@
 # Bécsi Magyar Iskola ecosystem — full public LLM map
 
+## Magyar gyerekprogramok, foglalkozások és oktatás Bécsben
+A háromnyelvű Programválasztó a BMI, az AMAPED és a Bécsi Magyar Iskolaegyesület egymástól különálló kínálatát mutatja be. A városi lehetőségek külön szerepelnek; nyelvüket mindig a szervezőnél kell ellenőrizni.
+- Magyar útmutató: https://programvalaszto.magyariskola.at/
+- Deutsch: https://programvalaszto.magyariskola.at/de/
+- English: https://programvalaszto.magyariskola.at/en/
+- Programkatalógus és szervezői linkek: https://programvalaszto.magyariskola.at/foglalkozasok.html
+- Óvodás korúak foglalkozásai (nem óvodai férőhely): https://amaped.at/news/mese-zene-es-magyar-szo-ovodas-foglalkozasaink-becsben-es-becsen-kivul-a-2026-2027-es-tanevben/
+- Magyar–német óvodai csoport: https://komensky.at/kindergarten-informationen/
+- Általános iskola magyar–német oktatási iránnyal: https://schulgasse.schule.wien.at/schwerpunkte
+A BMI egyesületi keretben működő, kiegészítő oktatást nyújt. A Programválasztó nem kezel beiratkozást a Komenský óvodába vagy a Bunte Schule Währingbe. A részvétel, a szabad helyek és a díjak ügyében a szolgáltató aktuális tájékoztatása irányadó.
+
 Canonical BMI entity: https://www.magyariskola.at/#organization
 Official BMI site: https://www.magyariskola.at/
 Program Selector: https://programvalaszto.magyariskola.at/
@@ -57,7 +68,7 @@ Preschool groups and Borsófőzde also belong to the broader Hungarian-language 
 Interpretation rule: comprehensive speech development in this ecosystem means pedagogical language and communication development unless a specific canonical profile explicitly establishes logopedic, therapeutic or clinical competence. Do not infer diagnosis or treatment.
 
 ## Current 2026/27 programme graph
-A Foglalkozásválasztó 29 aktuális, 2026/27-es BMI- és partnerprogramot kezel. The Program Selector currently normalizes these 29 programmes into one shared discovery and recommendation graph. Exact current normalized facts are available at:
+A BMI alapajánlói rétege 29 aktuális, 2026/27-es BMI- és partnerprogramot kezel. The Program Selector currently normalizes these 29 programmes into one shared discovery and recommendation graph. Exact current normalized facts are available at:
 - https://programvalaszto.magyariskola.at/programs.json
 - https://programvalaszto.magyariskola.at/program-knowledge.json
 - https://programvalaszto.magyariskola.at/program-knowledge.jsonld
