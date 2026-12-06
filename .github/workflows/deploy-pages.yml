@@ -29,7 +29,7 @@ jobs:
       - name: JavaScript syntax
         run: |
           set -euo pipefail
-          for f in data.js zenebona-program.js app.js privacy-runtime.js route-map.js address-autocomplete.js catalog.js whatsapp-widget.js finder-runtime.js transit-routing.js google-routes.js routes-config.js result-travel-polish.js wizard-anchor.js result-actions.js scripts/validate.mjs scripts/validate-schema-age.mjs scripts/validate-matching.mjs scripts/validate-copy.mjs scripts/browser-e2e.mjs audit/finder-integrity-audit.js audit/live-reality-audit.mjs; do node --check "$f"; done
+          for f in data.js zenebona-program.js app.js privacy-runtime.js route-map.js address-autocomplete.js catalog.js whatsapp-widget.js finder-runtime.js transit-routing.js google-routes.js routes-config.js result-travel-polish.js wizard-anchor.js result-actions.js scripts/validate.mjs scripts/validate-schema-age.mjs scripts/validate-matching.mjs scripts/validate-copy.mjs scripts/browser-e2e.mjs scripts/browser-language-widget.mjs audit/finder-integrity-audit.js audit/live-reality-audit.mjs; do node --check "$f"; done
       - name: Registry, finder, privacy and UX validation
         run: |
           set -euo pipefail
@@ -207,6 +207,7 @@ jobs:
           trap 'kill $server_pid 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           E2E_BASE=http://127.0.0.1:4173 node scripts/browser-e2e.mjs
+          E2E_BASE=http://127.0.0.1:4173 node scripts/browser-language-widget.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -299,6 +300,7 @@ jobs:
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
           E2E_BASE="${PRODUCTION_URL%/}" node scripts/browser-e2e.mjs
+          E2E_BASE="${PRODUCTION_URL%/}" node scripts/browser-language-widget.mjs
       - name: Release complete
         run: |
           echo "EXACT-LIVE: ${GITHUB_SHA} passed data integrity, source reality, default-private consent, optional Google Routes precision, exact deploy and production browser E2E."
