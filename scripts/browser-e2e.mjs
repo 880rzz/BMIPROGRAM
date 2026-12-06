@@ -85,11 +85,11 @@ for(const width of [320,390,430]){
    const boxes=links.map(box), brand=box(document.querySelector('.site-head .brand'));
    const menu=document.querySelector('.site-head .menu-btn');
    const menuBox=menu&&getComputedStyle(menu).display!=='none'?box(menu):null;
-   return {codes:links.map(link=>link.textContent.trim()),boxes,brand,menuBox,vw:document.documentElement.clientWidth};
+   return {codes:links.map(link=>link.textContent.trim()),globe:!!document.querySelector('.site-head .lang-switcher>span'),boxes,brand,menuBox,vw:document.documentElement.clientWidth};
   });
-  const {codes,boxes,brand,menuBox,vw}=header;
+  const {codes,globe,boxes,brand,menuBox,vw}=header;
   const sameRow=boxes.length===3&&boxes.every(r=>Math.abs(r.top-boxes[0].top)<2&&r.height>=43&&r.left>=0&&r.right<=vw+1);
-  if(codes.join('/')!=='HU/DE/EN'||!sameRow||brand.right>boxes[0].left+1||(menuBox&&menuBox.left<boxes[2].right-1)){
+  if(globe||codes.join('/')!=='HU/DE/EN'||!sameRow||brand.right>boxes[0].left+1||(menuBox&&menuBox.left<boxes[2].right-1)){
    console.error('HEADER_LANG_LAYOUT_FAIL',width,path,header);failed=true;
   }
  }
@@ -149,6 +149,34 @@ for (const path of ['/foglalkozasok.html','/en/programs.html','/de/programs.html
     providerIds:['amaped-','schoolverein-'].every(prefix=>document.querySelector('[data-relationship="external-education"][id^="'+prefix+'"]')),
     overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth
   }));
+  await page.clock.install({time:new Date('2026-12-05T12:00:00+01:00')});
+  await page.reload({waitUntil:'domcontentloaded'});
+  const combined=await page.evaluate(()=>{
+    const locale=document.documentElement.lang;
+    const collator=new Intl.Collator(locale,{numeric:true});
+    const rows=[...document.querySelectorAll('#programList .program-card:not([hidden])')];
+    const titles=rows.map(el=>el.querySelector('h3').textContent.trim());
+    return {
+      total:rows.length, city:rows.filter(el=>el.dataset.relationship==='city-programme').length,
+      events:rows.filter(el=>el.dataset.relationship==='upcoming-event').length,
+      sorted:titles.every((t,i)=>!i||collator.compare(titles[i-1],t)<=0),
+      ids:new Set(rows.map(el=>el.id)).size,
+      size:parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize),
+      blue:getComputedStyle(document.documentElement).getPropertyValue('--bmi-blue').trim().toUpperCase()
+    };
+  });
+  await page.locator('#varosi-programok a').click();
+  const cityOnly=await page.locator('#programList .program-card:not([hidden])').count();
+  await page.reload({waitUntil:'domcontentloaded'});
+  const cityAfterReload=await page.locator('#programList .program-card:not([hidden])').count();
+  await page.locator('#filters [data-filter="upcoming-event"]').click();
+  const upcomingOnly=await page.locator('#programList .program-card:not([hidden])').count();
+  await page.clock.setSystemTime(new Date('2026-12-08T12:00:00+01:00'));
+  await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
+  const remaining=await page.locator('#programList .program-card:not([hidden])').count();
+  if(combined.total!==79||combined.city!==11||combined.events!==3||!combined.sorted||combined.ids!==79||combined.size>40||combined.blue!=='#0B5E81'||cityOnly!==11||cityAfterReload!==11||upcomingOnly!==3||remaining!==2){
+    console.error('UNIFIED_CATALOGUE_E2E_FAIL',path,{combined,cityOnly,cityAfterReload,upcomingOnly,remaining});failed=true;
+  }
   await page.locator('#filters [data-filter="external-education"]').click();
   const visible=await page.locator('#programList .program-card:not([hidden])').count();
   const external=await page.locator('#programList .program-card[data-relationship="external-education"]:not([hidden])').count();

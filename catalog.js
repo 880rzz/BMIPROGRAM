@@ -26,7 +26,66 @@ function courseSchema(p){var schedule={'@type':'Schedule','repeatFrequency':pace
 function injectSchema(){var old=document.getElementById('catalog-schema');if(old)old.remove();var items=programs.map(function(p,i){return{'@type':'ListItem','position':i+1,'item':courseSchema(p)}});var graph={'@context':'https://schema.org','@graph':[{'@type':'EducationalOrganization','@id':'https://www.magyariskola.at/#org','name':'Bécsi Magyar Iskola','alternateName':['BMI','Wiener Ungarische Schule'],'url':'https://www.magyariskola.at','foundingDate':'1987-09','sameAs':['https://hu.wikipedia.org/wiki/B%C3%A9csi_Magyar_Iskola','https://www.magyariskola.at/tortenetunk']},{'@type':'ItemList','name':locale==='de'?'Programme der Wiener Ungarischen Schule und Partner 2026/2027':(locale==='en'?'Vienna Hungarian School and partner programs 2026/2027':'Bécsi Magyar Iskola és partnerprogramjai 2026/2027'),'numberOfItems':programs.length,'itemListElement':items}]};var s=document.createElement('script');s.id='catalog-schema';s.type='application/ld+json';s.textContent=JSON.stringify(graph);document.head.appendChild(s)}
 function countMarkup(n){return n+' <span class="headline-accent">'+esc(tx.unit)+'</span>'}
 function refreshStaticCount(){document.querySelectorAll('.hero .lead,.section-head p').forEach(function(el){el.innerHTML=el.innerHTML.replace(/\b26\b/g,String(programs.length)).replace(/\b25\b/g,String(programs.length))});var meta=document.querySelector('meta[name="description"]');if(meta)meta.content=meta.content.replace(/\b26\b/g,String(programs.length)).replace(/\b25\b/g,String(programs.length));}
-function renderCatalog(){var list=document.getElementById('programList');if(!list)return;list.innerHTML=programs.map(card).join('');var count=document.getElementById('count');if(count)count.innerHTML=countMarkup(programs.length);var chips=document.querySelectorAll('#filters [data-filter]');chips.forEach(function(btn){btn.addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');var f=btn.dataset.filter,n=0;list.querySelectorAll('.program-card').forEach(function(el){var weekdayMatch=(' '+el.dataset.weekdays+' ').indexOf(' '+f+' ')!==-1;var show=f==='all'||weekdayMatch||el.dataset.pace===f||el.dataset.relationship===f;el.hidden=!show;if(show)n++});if(count)count.innerHTML=countMarkup(n)})})}
+function renderCatalog(){
+ var list=document.getElementById('programList');if(!list)return;
+ list.innerHTML=programs.map(card).join('')+list.innerHTML;
+ var count=document.getElementById('count');
+ var filters=document.getElementById('filters');
+ var chips=Array.from(document.querySelectorAll('#filters [data-filter]'));
+ var localeId={hu:'hu-AT',en:'en',de:'de-AT'}[locale];
+ var sortOrder=new Intl.Collator(localeId,{numeric:true});
+ var rows=Array.from(list.querySelectorAll('.program-card')).map(function(el){
+  return{el:el,title:el.querySelector('h3').textContent.trim(),slots:Array.from(el.querySelectorAll('time[datetime]'))};
+ }).sort(function(a,b){return sortOrder.compare(a.title,b.title)||a.el.id.localeCompare(b.el.id)});
+ rows.forEach(function(row){list.appendChild(row.el)});
+ var weekdayByIndex=['vasarnap','hetfo','kedd','szerda','csutortok','pentek','szombat'];
+ var active='all',timer;
+ function draw(){
+  if(timer)window.clearTimeout(timer);
+  var now=Date.now(),next=Infinity,n=0;
+  chips.forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.filter===active))});
+  rows.forEach(function(row){
+   var el=row.el,d=el.dataset,weekdayMatch=(' '+(d.weekdays||'')+' ').indexOf(' '+active+' ')!==-1;
+   var current=true;
+   if(d.relationship==='upcoming-event'){
+    current=false;
+    row.slots.forEach(function(slot){
+     var iso=slot.getAttribute('datetime'),start=Date.parse(iso);
+     var upcoming=Number.isFinite(start)&&start>now;
+     slot.hidden=!upcoming;
+     if(upcoming){current=true;next=Math.min(next,start);if(weekdayByIndex[new Date(iso.slice(0,10)+'T00:00:00Z').getUTCDay()]===active)weekdayMatch=true;}
+    });
+   }
+   var match=active==='all'||weekdayMatch||d.pace===active||d.relationship===active||('city-'+d.cityGroup)===active;
+   el.hidden=!(current&&match);if(!el.hidden)n++;
+  });
+  if(count)count.innerHTML=countMarkup(rows.length?n:programs.length);
+  if(Number.isFinite(next))timer=window.setTimeout(draw,Math.min(next-now,86400000));
+ }
+ function syncHash(){
+  var h=window.location.hash;
+  if(h==='#varosi-programok'){active='city-programme';draw();}
+  else if(['#city-learning','#city-movement','#city-leisure'].includes(h)){active=h.slice(1);draw();document.getElementById('varosi-programok').scrollIntoView();}
+  else if(rows.some(function(r){return '#'+r.el.id===h;})){active='all';draw();}
+  else if(!h){active='all';draw();}
+ }
+ chips.forEach(function(btn){btn.addEventListener('click',function(){
+  if(window.location.hash==='#varosi-programok'||['#city-learning','#city-movement','#city-leisure'].includes(window.location.hash))
+   window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);
+  active=btn.dataset.filter;draw();
+ })});
+ if(filters)filters.hidden=false;
+ if(rows.length){
+  window.addEventListener('hashchange',syncHash);
+  window.addEventListener('pageshow',draw);
+  document.addEventListener('visibilitychange',draw);
+  document.querySelectorAll('a[href="#varosi-programok"]').forEach(function(link){
+   link.addEventListener('click',function(){active='city-programme';draw();});
+  });
+  syncHash();
+ }
+ draw();
+}
 function overlaps(p,min,max){return p.ageRangeVerified!==false&&p.maxAge>=min&&p.minAge<=max}
 function agePrograms(min,max){return programs.filter(function(p){return p.id!=='zenebona'&&overlaps(p,min,max)})}
 function section(id,title,min,max){var arr=agePrograms(min,max);return'<section class="section" id="'+id+'"><div class="wrap"><div class="section-head"><div class="kicker">'+esc(title)+'</div><h2>'+arr.length+' <span class="headline-accent">'+esc(tx.unit)+'</span></h2></div><div class="list">'+arr.map(card).join('')+'</div></div></section>'}

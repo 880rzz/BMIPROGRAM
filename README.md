@@ -72,3 +72,5 @@ Ha production regresszió történik, a legutóbbi ismert zöld SHA-ra kell viss
 ## Külső oktatási programok
 
 Az eredeti 29 BMI- és partnerprogram mellett az AMAPED és a Wiener Ungarischer Schulverein hivatalos oktatási programjai a foglalkozáskatalógusban is megtalálhatók. A korosztályi ajánlás csak igazolt numerikus korosztálynál használ külső programot. Az órarendet és a részvételt a szervezőnél kell ellenőrizni: https://programvalaszto.magyariskola.at/external-education.json
+
+The three alphabetical catalogues combine the school/provider registry with Vienna city resources and upcoming highlights. After changing a city's entry or the homepage's featured events, regenerate the static catalogue extras with `node scripts/validate-vienna-city-programmes.mjs --write`. The catalogues hide an event automatically once all its start times have passed; these extras do not become educational recommendations.
