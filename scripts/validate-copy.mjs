@@ -1,3 +1,4 @@
+import './validate-vienna-city-programmes.mjs';
 import fs from 'node:fs';
 function read(path){return fs.readFileSync(path,'utf8')}
 function assert(ok,msg){if(!ok)throw new Error(msg)}

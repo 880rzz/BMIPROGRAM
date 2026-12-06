@@ -1,0 +1,221 @@
+{
+  "sections": {
+    "learning": {
+      "labels": [
+        "Tanulás, zene és tánc",
+        "Learning, music and dance",
+        "Lernen, Musik und Tanz"
+      ],
+      "rows": [
+        [
+          "lernhilfe",
+          "VHS Wien",
+          "https://www.vhs.at/de/e/wiener-lernhilfe/anmeldung",
+          [
+            "Wiener Lernhilfe – LernMinis",
+            "Wiener Lernhilfe – LernMinis",
+            "Wiener Lernhilfe – LernMinis"
+          ],
+          [
+            "Tanulási segítség általános iskolásoknak. A megfelelő évfolyamot a VHS oldalán keresd.",
+            "Learning support for primary school children. Check the relevant school grade on the VHS website.",
+            "Lernhilfe für Volksschulkinder. Die passende Schulstufe findest du bei der VHS."
+          ]
+        ],
+        [
+          "kinderstimmen",
+          "Singschule Wien",
+          "https://www.wien.gv.at/bildung/musikschule-gesangsunterricht-stimmbildung-chor",
+          [
+            "Wiener KinderStimmen",
+            "Wiener KinderStimmen",
+            "Wiener KinderStimmen"
+          ],
+          [
+            "Éneklés és kórusfoglalkozások; az évfolyam és a helyszín csoportonként eltérhet.",
+            "Singing and choir groups. School grades and locations vary by group.",
+            "Singen und Chor. Schulstufe und Standort können je nach Gruppe variieren."
+          ]
+        ],
+        [
+          "musikschulen",
+          "Musikschulen der Stadt Wien",
+          "https://www.wien.gv.at/bildung/musikschule-faecher",
+          [
+            "Bécsi zeneiskolák",
+            "Vienna Music Schools",
+            "Musikschulen Wien"
+          ],
+          [
+            "Hangszerek, ének és közös zenélés több kerületben.",
+            "Instruments, singing and ensembles across Vienna.",
+            "Instrumente, Gesang und Ensembles in mehreren Bezirken."
+          ]
+        ],
+        [
+          "tanz",
+          "Musikschulen der Stadt Wien",
+          "https://www.wien.gv.at/bildung/musikschule-tanzklassen",
+          [
+            "Tánc a bécsi zeneiskolákban",
+            "Dance at Vienna Music Schools",
+            "Tanz an den Musikschulen Wien"
+          ],
+          [
+            "Kreatív gyerektánc és más táncórák; a korhatár tanfolyamonként eltér.",
+            "Creative dance for children and other dance classes. Age requirements vary by course.",
+            "Kreativer Kindertanz und weitere Tanzangebote. Das Einstiegsalter hängt vom Kurs ab."
+          ]
+        ]
+      ]
+    },
+    "movement": {
+      "labels": [
+        "Úszás és sport",
+        "Swimming and sport",
+        "Schwimmen und Sport"
+      ],
+      "rows": [
+        [
+          "talente",
+          "Sport Wien (MA 51) · ASKÖ WAT Wien",
+          "https://www.wien.gv.at/freizeit/schwimmkurse-kinder",
+          [
+            "Talente úszótanfolyamok",
+            "Talente swimming courses",
+            "Talente-Schwimmkurse"
+          ],
+          [
+            "Gyerekúszás féléves turnusokban. A meghirdetett turnus időpontját és a jelentkezést a városi oldalon ellenőrizd.",
+            "Swimming courses for children in term-based blocks. Check the published block and registration information with the city.",
+            "Kinderschwimmkurse in Semesterblöcken. Ausschreibung und Anmeldung bitte auf der Stadtseite prüfen."
+          ]
+        ],
+        [
+          "baeder",
+          "Stadt Wien – Bäder",
+          "https://www.wien.gv.at/freizeit/schwimmkurse-kinder-jugend",
+          [
+            "Csoportos úszásoktatás a városi uszodákban",
+            "Group swimming lessons at city pools",
+            "Gruppenschwimmkurse in den Wiener Bädern"
+          ],
+          [
+            "Gyerek- és ifjúsági úszótanfolyamok. Az uszodát és az úszásszintet a kurzuslistán válaszd ki.",
+            "Swimming courses for children and teens. Check the course list for pool and swimming level.",
+            "Schwimmkurse für Kinder und Jugendliche. Bad und Schwimmniveau stehen in der Kursliste."
+          ]
+        ],
+        [
+          "sport-fun",
+          "Sport Wien",
+          "https://www.wien.gv.at/freizeit/sport-fun-halle-oeffnungszeiten",
+          [
+            "Sport & Fun csarnokok",
+            "Sport & Fun Halls",
+            "Sport & Fun Hallen"
+          ],
+          [
+            "Tollaslabda, foci, kosárlabda és más teremlehetőségek. A kínálat és a foglalás helyszínenként eltér.",
+            "Badminton, football, basketball and other indoor sports. Activities and booking vary by venue.",
+            "Badminton, Fußball, Basketball und weitere Hallensportarten. Angebot und Reservierung variieren je nach Halle."
+          ]
+        ]
+      ]
+    },
+    "leisure": {
+      "labels": [
+        "Szabadidő, könyvtár és tábor",
+        "Leisure, libraries and camps",
+        "Freizeit, Bibliotheken und Camps"
+      ],
+      "rows": [
+        [
+          "summer-city-camps",
+          "Summer City Camps",
+          "https://www.interface-wien.at/projekte-summer-city-camps/",
+          [
+            "Summer City Camps",
+            "Summer City Camps",
+            "Summer City Camps"
+          ],
+          [
+            "Városi nyári gyerekfelügyelet sport- és kreatív programokkal. A következő szezon feltételeit és időpontjait a hivatalos oldalon keresd.",
+            "City summer childcare with sport and creative activities. Check the official page for next season’s dates and eligibility.",
+            "Städtische Sommerferienbetreuung mit Sport- und Kreativangeboten. Termine und Teilnahmebedingungen der nächsten Saison auf der offiziellen Seite prüfen."
+          ]
+        ],
+        [
+          "kinderaktiv",
+          "WIENXTRA",
+          "https://wienxtra.at/kinderaktiv/",
+          [
+            "WIENXTRA Kinderaktiv",
+            "WIENXTRA Kinderaktiv",
+            "WIENXTRA Kinderaktiv"
+          ],
+          [
+            "Egész éves családi programajánló. A korhatárt, az árat és a helyszínt az egyes eseményeknél találod.",
+            "Year-round family event listings. Each event gives its own age guidance, price and venue.",
+            "Familienprogramm das ganze Jahr. Alter, Preis und Ort stehen beim jeweiligen Termin."
+          ]
+        ],
+        [
+          "ferienspiel",
+          "WIENXTRA",
+          "https://wienxtra.at/kinder/kinderaktiv/angebote/ferienspiel/",
+          [
+            "WIENXTRA Ferienspiel",
+            "WIENXTRA Ferienspiel",
+            "WIENXTRA Ferienspiel"
+          ],
+          [
+            "Szünidei játékok és programok 6–13 éves gyerekeknek.",
+            "School holiday activities for children aged 6 to 13.",
+            "Ferienangebote für Kinder von 6 bis 13 Jahren."
+          ]
+        ],
+        [
+          "buechereien",
+          "Büchereien Wien",
+          "https://buechereien.wien.gv.at/B%C3%BCchereien-Wien/Veranstaltungen/Kinder",
+          [
+            "Bécsi könyvtárak – gyerekprogramok",
+            "Vienna Libraries – children’s events",
+            "Büchereien Wien – Kinderveranstaltungen"
+          ],
+          [
+            "Felolvasások és kreatív programok a városi könyvtárakban. A pontos helyszínt és korosztályt az eseménynaptárban nézd meg.",
+            "Readings and creative activities at city libraries. Find the branch and age guidance in the event calendar.",
+            "Lesungen und Kreativangebote in den Stadtbüchereien. Zweigstelle und Altersangabe stehen im Veranstaltungskalender."
+          ]
+        ]
+      ]
+    }
+  },
+  "locales": [
+    "hu",
+    "en",
+    "de"
+  ],
+  "title": [
+    "Bécsi városi programok",
+    "Vienna city programmes",
+    "Wiener Stadtangebote"
+  ],
+  "lead": [
+    "Külső bécsi lehetőségek gyerekeknek és családoknak, a BMI foglalkozásaitól külön. Az aktuális időpontot, korhatárt, díjat és a jelentkezést a szolgáltató oldalán ellenőrizd.",
+    "External Vienna programmes for children and families, separate from BMI classes. Check current dates, ages, fees and registration with the provider.",
+    "Externe Wiener Angebote für Kinder und Familien, getrennt von den BMI-Kursen. Aktuelle Termine, Altersgrenzen, Kosten und Anmeldung findest du beim Anbieter."
+  ],
+  "terms": [
+    "Hivatalos részletek",
+    "Official details",
+    "Offizielle Details"
+  ],
+  "files": [
+    "foglalkozasok.html",
+    "en/programs.html",
+    "de/programs.html"
+  ]
+}
