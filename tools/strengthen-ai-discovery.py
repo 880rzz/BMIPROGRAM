@@ -1,10 +1,12 @@
 from pathlib import Path
 import json
+import re
 
 # Main HTML discovery and entity-ID consistency.
 p = Path('index.html')
 s = p.read_text(encoding='utf-8')
-s = s.replace('https://www.magyariskola.at/#org', 'https://www.magyariskola.at/#organization')
+malformed_org_id = re.compile(r'https://www\.magyariskola\.at/#(?:org|organization(?:anization)+)(?=["\x27])')
+s = malformed_org_id.sub('https://www.magyariskola.at/#organization', s)
 head_marker = '</head>'
 discovery = '''<link rel="alternate" type="text/plain" href="https://programvalaszto.magyariskola.at/llms.txt" title="LLM knowledge instructions">
 <link rel="alternate" type="application/json" href="https://programvalaszto.magyariskola.at/knowledge-index.json" title="BMI machine knowledge index">
@@ -41,7 +43,9 @@ p.write_text(l, encoding='utf-8')
 for path in ['knowledge-index.json','semantic-model.json','programs.json','program-knowledge.json','entity.jsonld']:
     json.loads(Path(path).read_text(encoding='utf-8'))
 
-assert 'https://www.magyariskola.at/#org' not in Path('index.html').read_text(encoding='utf-8')
+html = Path('index.html').read_text(encoding='utf-8')
+assert not malformed_org_id.search(html), 'Legacy or malformed school entity ID'
+assert 'https://www.magyariskola.at/#organization"' in html, 'Canonical school entity ID missing'
 assert 'ai-knowledge.html' in Path('index.html').read_text(encoding='utf-8')
 assert 'knowledge-index.json' in Path('llms.txt').read_text(encoding='utf-8')
 print('OK: public AI discovery, canonical entity ID and machine links validated')

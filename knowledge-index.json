@@ -102,6 +102,11 @@
   "currentScope": {
     "schoolYear": "2026/27",
     "programCount": 29,
+    "programCountScope": "Core normalized BMI and partner programmes, excluding external education and one-off events",
+    "browseableCatalogueProgrammeCount": 65,
+    "externalEducationProgrammeCount": 36,
+    "externalEducationWithVerifiedAgeRangeCount": 16,
+    "externalEducationSource": "https://programvalaszto.magyariskola.at/external-education.json",
     "canonicalTeacherProfileCount": 27,
     "audience": [
       "0–3",

@@ -33,6 +33,15 @@ assert(catalog.includes("p.id!=='zenebona'&&overlaps"),'Zenebona must stay out o
 assert(!home.includes('Zenebona')&&!agesPage.includes('Zenebona')&&!faqPage.includes('Zenebona'),'Zenebona must not be promoted in home, age browser or FAQ static copy.');
 assert(!llms.includes('## Zenebona')&&!llmsFull.includes('## Zenebona canonical rekord'),'LLM discovery must not feature a dedicated Zenebona promotion section.');
 assert(llms.includes('29 aktuális')&&llmsFull.includes('29 aktuális'),'LLM program count missing.');
+const publishedScope=JSON.parse(read('knowledge-index.json')).currentScope;
+assert(publishedScope.browseableCatalogueProgrammeCount===publishedScope.programCount+publishedScope.externalEducationProgrammeCount,'Public catalog counts do not add up.');
+for(const text of [faqPage, read('ai-knowledge.html'), llms, llmsFull]){
+ assert(text.includes(publishedScope.browseableCatalogueProgrammeCount+' program')&&text.includes(publishedScope.externalEducationProgrammeCount+' külső oktatási program')&&text.includes(publishedScope.externalEducationWithVerifiedAgeRangeCount+'-nál ellenőrzött'),'Public and machine-readable catalog copy out of sync.');
+}
+const faqSchema=JSON.parse(faqPage.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+const faqAnswer=faqSchema.mainEntity[0].acceptedAnswer.text;
+assert(faqPage.replace(/<\/?strong>/g,'').includes('<p>'+faqAnswer+'</p>'),'Visible catalog FAQ differs from its schema.');
+publicPages.forEach(page=>assert(!page.includes('Az oldal nem használ analitikát')&&page.includes('A Google Analytics 4 csak külön engedély után'),'Consent-based analytics must be disclosed in static copy.'));
 const sitemapLastmods=[...sitemap.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].map(m=>m[1]);
 assert(sitemapLastmods.length>=5,'Sitemap lastmod coverage missing.');
 assert(sitemapLastmods.every(value=>/^\d{4}-\d{2}-\d{2}$/.test(value)),'Sitemap lastmod format invalid.');
