@@ -9,6 +9,8 @@ A háromnyelvű Programválasztó a BMI, az AMAPED és a Bécsi Magyar Iskolaegy
 - Óvodás korúak foglalkozásai (nem óvodai férőhely): https://amaped.at/news/mese-zene-es-magyar-szo-ovodas-foglalkozasaink-becsben-es-becsen-kivul-a-2026-2027-es-tanevben/
 - Magyar–német óvodai csoport: https://komensky.at/kindergarten-informationen/
 - Általános iskola magyar–német oktatási iránnyal: https://schulgasse.schule.wien.at/schwerpunkte
+- Bécsi állami magyar elsőnyelvi oktatás (Volksschule/Mittelschule), külön az iskolai beiratkozástól: https://www.sfz-wien.at/erstsprachen-down/volksschule-mittelschule-erst
+- Az eredeti magyar–német jelentkezési lap: https://www.sfz-wien.at/images/sfz_img/download/mu/anmeldeformular-mu/Ungarisch_Anmeldeformular_Erstsprachenunterricht.pdf
 A BMI egyesületi keretben működő, kiegészítő oktatást nyújt. A Programválasztó nem kezel beiratkozást a Komenský óvodába vagy a Bunte Schule Währingbe. A részvétel, a szabad helyek és a díjak ügyében a szolgáltató aktuális tájékoztatása irányadó.
 
 Canonical program selector: https://programvalaszto.magyariskola.at/
