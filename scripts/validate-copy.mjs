@@ -87,3 +87,12 @@ assert(uxRules.includes('Functional block hierarchy')&&uxRules.includes('Mobile 
 assert(wizardAnchor.includes("observer.observe(root,{childList:true,subtree:false})"),'Wizard anchor must observe direct view replacements only.');
 assert(wizardAnchor.includes('scrollToCurrentBlock')&&wizardAnchor.includes('.site-head'),'Wizard anchor/header offset missing.');
 console.log('PASS: default-private finder with Hungarian education floating menu, explicit map/routing consent, original BMI hero logo runtime, max-three address suggestions, real map, optional Google Routes precision and responsive result actions.');
+
+const educationArticle='https://www.becsinaplo.at/post/tobb-mint-egyesuleti-iskolak-a-magyaroktatas-uj-utjai-becsben';
+for(const [path,city] of [['index.html','foglalkozasok.html'],['de/index.html','programs.html'],['en/index.html','programs.html']]){
+ const page=read(path);
+ const lead=page.match(/<p class="lead">([^<]+)<\/p>/)?.[1];
+ const links=page.match(/<div class="hero-resource-links">(.*?)<\/div>/)?.[1];
+ assert(lead?.includes('Bécsi Magyar Iskola')&&lead?.includes('AMAPED')&&/Iskolaegyesület|Schulverein/.test(lead),path+': all three providers must be named');
+ assert(links?.includes('href="'+city+'#varosi-programok"')&&links?.includes('href="'+educationArticle+'" hreflang="hu"'),path+': curated city and editorial links required');
+}

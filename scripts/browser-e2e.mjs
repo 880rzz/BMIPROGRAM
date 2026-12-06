@@ -72,6 +72,29 @@ for (const path of pages) {
   }
   await page.close();
 }
+// The site language navigation is separate from the floating Hungarian-education menu.
+const headerPages=['/','/de/','/en/','/foglalkozasok.html','/de/programs.html','/en/programs.html'];
+for(const width of [320,390,430]){
+ const headerContext=await browser.newContext({...devices['iPhone 13'],viewport:{width,height:844},screen:{width,height:844}});
+ const page=await headerContext.newPage();
+ for(const path of headerPages){
+  await page.goto(base+path,{waitUntil:'domcontentloaded'});
+  const header=await page.evaluate(() => {
+   const links=[...document.querySelectorAll('.site-head .lang-switcher a')];
+   const box=el=>{const r=el.getBoundingClientRect();return {top:r.top,left:r.left,right:r.right,height:r.height};};
+   const boxes=links.map(box), brand=box(document.querySelector('.site-head .brand'));
+   const menu=document.querySelector('.site-head .menu-btn');
+   const menuBox=menu&&getComputedStyle(menu).display!=='none'?box(menu):null;
+   return {codes:links.map(link=>link.textContent.trim()),boxes,brand,menuBox,vw:document.documentElement.clientWidth};
+  });
+  const {codes,boxes,brand,menuBox,vw}=header;
+  const sameRow=boxes.length===3&&boxes.every(r=>Math.abs(r.top-boxes[0].top)<2&&r.height>=43&&r.left>=0&&r.right<=vw+1);
+  if(codes.join('/')!=='HU/DE/EN'||!sameRow||brand.right>boxes[0].left+1||(menuBox&&menuBox.left<boxes[2].right-1)){
+   console.error('HEADER_LANG_LAYOUT_FAIL',width,path,header);failed=true;
+  }
+ }
+ await headerContext.close();
+}
 const featuredDates = [
   '2026-12-06T17:00:00+01:00',
   '2026-12-07T18:00:00+01:00',
