@@ -122,47 +122,42 @@ for(const width of [320,390,768,1440]){
  }
  await context.close();
 }
-const featuredDates = [
-  '2026-12-06T17:00:00+01:00',
-  '2026-12-07T18:00:00+01:00',
-  '2026-12-13T15:00:00+01:00',
-  '2027-01-24T14:30:00+01:00'
+const featuredSchedule = [
+  ['narnia-nyomaban','2026-12-06T17:00:00+01:00'],
+  ['narnia-nyomaban','2026-12-07T18:00:00+01:00'],
+  ['amaped-adventi-butykolde-2026-12-08','2026-12-08T15:00:00+01:00'],
+  ['adventi-bazar-2026','2026-12-13T15:00:00+01:00'],
+  ['amaped-karacsonyi-butykolde-2026-12-15','2026-12-15T16:00:00+01:00'],
+  ['lola-alomkepei-becsi-magyar-musical-tarsulat-mamut','2027-01-24T14:30:00+01:00']
 ];
 for (const path of ['/', '/en/', '/de/']) {
   const page = await ctx.newPage();
-  const time = new Date('2026-12-03T08:00:00Z');
-  await page.clock.setFixedTime(time);
+  const providerRequests=[];
+  page.on('request',req=>{if(/(^|\.)(amaped\.at|ungarischlernen\.at)$/.test(new URL(req.url()).hostname))providerRequests.push(req.url())});
+  await page.clock.setFixedTime(new Date('2026-12-03T08:00:00Z'));
   await page.goto(base + path, {waitUntil:'domcontentloaded'});
   const view = () => page.evaluate(() => ({
-    urls: [...document.querySelectorAll('.hero-featured-item:not([hidden])')].map(a => a.pathname),
-    slots: [...document.querySelectorAll('.hero-featured-item:not([hidden]) time:not([hidden])')].map(t => t.dateTime),
+    ids: [...document.querySelectorAll('.hero-featured-item:not([hidden])')].map(a=>a.dataset.eventId||a.pathname.split('/').pop()),
+    slots: [...document.querySelectorAll('.hero-featured-item:not([hidden]) time:not([hidden])')].map(t=>t.dateTime),
+    providerLinks: [...document.querySelectorAll('.hero-featured-item[data-event-id]')].map(a=>({host:a.hostname,localized:a.pathname.startsWith('/de/')})),
     calendar: getComputedStyle(document.querySelector('[data-featured-calendar]')).display !== 'none',
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
   }));
-  const initial = await view();
-  await page.clock.setFixedTime(new Date(featuredDates[0]));
-  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
-  const firstExpired = await view();
-  await page.clock.setFixedTime(new Date(featuredDates[1]));
-  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
-  const secondExpired = await view();
-  await page.clock.setFixedTime(new Date(featuredDates[2]));
-  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
-  const decemberExpired = await view();
-  await page.clock.setFixedTime(new Date(featuredDates[3]));
-  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
-  const allExpired = await view();
-  const lolaUrl = '/event-details/lola-alomkepei-becsi-magyar-musical-tarsulat-mamut';
-  if (initial.urls.join(',') !== '/event-details/narnia-nyomaban,/event-details/adventi-bazar-2026,' + lolaUrl
-    || initial.slots.join(',') !== featuredDates.join(',') || initial.calendar || initial.overflow > 2
-    || firstExpired.urls.length !== 3 || firstExpired.slots.join(',') !== featuredDates.slice(1).join(',')
-    || secondExpired.urls.join(',') !== '/event-details/adventi-bazar-2026,' + lolaUrl
-    || secondExpired.slots.join(',') !== featuredDates.slice(2).join(',') || secondExpired.calendar
-    || decemberExpired.urls.join(',') !== lolaUrl
-    || decemberExpired.slots.join(',') !== featuredDates[3] || decemberExpired.calendar
-    || allExpired.urls.length || allExpired.slots.length || !allExpired.calendar) {
-    console.error('FEATURED_EVENTS_E2E_FAIL',path,{initial,firstExpired,secondExpired,decemberExpired,allExpired});
-    failed = true;
+  for (let expired=0; expired<=featuredSchedule.length; expired++) {
+    if (expired) {
+      await page.clock.setFixedTime(new Date(featuredSchedule[expired-1][1]));
+      await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+    }
+    const current=await view();
+    const expected=featuredSchedule.slice(expired);
+    if (current.ids.join(',')!==[...new Set(expected.map(([id])=>id))].join(',')
+      || current.slots.join(',')!==expected.map(([,date])=>date).join(',')
+      || current.providerLinks.length!==2
+      || current.providerLinks.some(({host,localized})=>host!=='amaped.at'||localized!==(path==='/de/'))
+      || current.calendar!==!expected.length || current.overflow>2 || providerRequests.length) {
+      console.error('FEATURED_EVENTS_E2E_FAIL',path,{expired,current,expected,providerRequests});
+      failed=true;
+    }
   }
   await page.close();
 }
@@ -200,9 +195,15 @@ for (const path of ['/foglalkozasok.html','/en/programs.html','/de/programs.html
   const upcomingOnly=await page.locator('#programList .program-card:not([hidden])').count();
   await page.clock.setSystemTime(new Date('2026-12-08T12:00:00+01:00'));
   await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
-  const remaining=await page.locator('#programList .program-card:not([hidden])').count();
-  if(combined.total!==79||combined.city!==11||combined.events!==3||!combined.sorted||combined.ids!==79||combined.size>40||combined.blue!=='#0B5E81'||cityOnly!==11||cityAfterReload!==11||upcomingOnly!==3||remaining!==2){
-    console.error('UNIFIED_CATALOGUE_E2E_FAIL',path,{combined,cityOnly,cityAfterReload,upcomingOnly,remaining});failed=true;
+  const visibleEvents=page.locator('#programList .program-card[data-relationship="upcoming-event"]:not([hidden])');
+  const remaining=await visibleEvents.count();
+  const nextProvider=await visibleEvents.locator('h3 a[href^="https://amaped.at/"]').count();
+  await page.clock.setSystemTime(new Date('2026-12-08T15:00:00+01:00'));
+  await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
+  const firstSeriesEventRemoved=await page.locator('#event-amaped-adventi-butykolde-2026-12-08:not([hidden])').count()===0;
+  const secondSeriesEventKept=await page.locator('#event-amaped-karacsonyi-butykolde-2026-12-15:not([hidden])').count()===1;
+  if(combined.total!==81||combined.city!==11||combined.events!==5||!combined.sorted||combined.ids!==81||combined.size>40||combined.blue!=='#0B5E81'||cityOnly!==11||cityAfterReload!==11||upcomingOnly!==5||remaining!==4||nextProvider!==2||!firstSeriesEventRemoved||!secondSeriesEventKept){
+    console.error('UNIFIED_CATALOGUE_E2E_FAIL',path,{combined,cityOnly,cityAfterReload,upcomingOnly,remaining,nextProvider,firstSeriesEventRemoved,secondSeriesEventKept});failed=true;
   }
   await page.locator('#filters [data-filter="external-education"]').click();
   const visible=await page.locator('#programList .program-card:not([hidden])').count();
