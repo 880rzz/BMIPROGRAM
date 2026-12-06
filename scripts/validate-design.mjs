@@ -15,9 +15,9 @@ const home=pages.find(x=>x.path==='index.html').html;
 // Structural/editorial foundation.
 assert(base.includes('BMIPROGRAM — neutral structural foundation'),'Missing neutral structural foundation marker.');
 assert(base.includes('-apple-system')&&base.includes('BlinkMacSystemFont'),'System-native typography stack missing.');
-assert(base.includes('.headline-accent{color:#0B57D0;font-weight:560}'),'Readable blue fallback for editorial accent missing.');
-assert(base.includes('background:linear-gradient(105deg,#0B57D0 0%,#245FB5 38%,#78642D 70%,#9A6400 100%)'),'Controlled blue-gold text gradient missing.');
-assert((base.match(/linear-gradient\(/g)||[]).length===1,'Only one controlled gradient may exist in base CSS.');
+assert(base.includes('.headline-accent{color:var(--bmi-blue,#0B5E81);font-weight:560}'),'School-brand accent missing.');
+assert(!base.includes('linear-gradient(105deg'),'Retired blue-gold editorial gradient returned.');
+assert(ui.includes('--bmi-blue:#0B5E81')&&ui.includes('--bmi-sage:#D0E0CD')&&ui.includes('--paper:#F8FBF8'),'School-site palette missing.');
 assert(base.includes('@media(forced-colors:active)'),'Forced-colors fallback missing.');
 
 // Vector icon system.
@@ -30,9 +30,9 @@ assert(base.includes('.stat:nth-child(4)::before'),'Hero stats icon set incomple
 assert(!base.includes('.nav .item:nth-child(')&&!base.includes('.drawer a:nth-child('),'Navigation icons must not use nth-child mapping.');
 
 // Active UI.
-assert(ui.includes('BMIPROGRAM — human editorial monochrome design system'),'Missing human-editorial UI marker.');
+assert(ui.includes('BMIPROGRAM — Bécsi Magyar Iskola editorial design system'),'Missing human-editorial UI marker.');
 assert(/\.site-head\{[^}]*background:var\(--paper\)!important[^}]*backdrop-filter:none!important/s.test(ui),'Header must remain opaque.');
-assert(/\.hero\{[^}]*background:var\(--paper\)!important/s.test(ui),'Hero must remain white.');
+assert(/\.hero\{[^}]*background:var\(--paper\)!important/s.test(ui),'Hero must retain the shared paper palette.');
 assert(ui.includes('.site-head .nav{display:none!important}'),'Desktop navigation must remain hamburger-first.');
 assert(ui.includes('.site-head .menu-btn{display:inline-flex!important'),'Hamburger button must remain visible on all view widths.');
 assert(ui.includes('.hero-identity{display:flex!important'),'Hero identity composition missing.');
@@ -49,14 +49,14 @@ assert(ui.includes(':focus-visible'),'Keyboard focus contract missing.');
 assert(home.includes('<div class="hero-identity">'),'Homepage hero identity wrapper missing.');
 assert(home.includes('<div class="hero-mark"><img src="logo.png" alt="Bécsi Magyar Iskola"'),'Official BMI logo missing from hero.');
 assert(home.includes('<span class="hero-school-name">Bécsi Magyar Iskola</span>'),'Hero school name missing.');
-assert(home.includes('<span class="hero-founded headline-accent">alapítva 1987</span>'),'Gradient founding label missing.');
+assert(home.includes('<span class="hero-founded headline-accent">alapítva 1987</span>'),'Accent founding label missing.');
 assert(home.includes('<span class="eyebrow">2026 / 2027-es tanév</span>'),'School-year label missing from hero identity.');
 assert(home.includes('Magyar nyelvű <span class="headline-accent">foglalkozások</span>'),'Hungarian-language H1 contract missing.');
 
 // Editorial emphasis across pages.
 for(const {path,html} of pages){
   assert(html.includes('class="headline-accent"'),`${path} must include editorial headline emphasis.`);
-  assert(html.includes('<meta name="theme-color" content="#ffffff">'),`${path} must keep white browser chrome.`);
+  assert(html.includes('<meta name="theme-color" content="#F8FBF8">'),`${path} must keep school-paper browser chrome.`);
   assert(!/\sstyle=["']/.test(html),`${path} must not use inline visual styling.`);
 }
 assert(catalog.includes('<span class="headline-accent">foglalkozás</span>'),'Generated catalog headings must use the editorial accent.');
@@ -67,4 +67,4 @@ for(const bad of ['linear-gradient(','radial-gradient(','blur(20px)','border-rad
 assert(!home.includes('vienna-skyline')&&!home.includes('🦋')&&!home.includes('stroke="#ffcf5c"')&&!home.includes('class="em"'),'Retired playful hero/content markup returned.');
 
 if(warnings) console.warn(`DESIGN-AUDIT: ${warnings} advisory warning(s). Hard release contracts remain authoritative.`);
-else console.log('PASS: colorful brand identity, hamburger-first navigation, blue-gold editorial hierarchy and vector icon system are clean.');
+else console.log('PASS: colorful brand identity, hamburger-first navigation, school-colour editorial hierarchy and vector icon system are clean.');
