@@ -180,4 +180,4 @@ When sources conflict, do not silently merge them. Prefer the authoritative sour
 
 ## Külső oktatási programok
 
-Az eredeti 29 BMI- és partnerprogram mellett az AMAPED és a Wiener Ungarischer Schulverein hivatalos oktatási programjai a foglalkozáskatalógusban is megtalálhatók. A korosztályi ajánlás csak igazolt numerikus korosztálynál használ külső programot. Az órarendet és a részvételt a szervezőnél kell ellenőrizni: https://programvalaszto.magyariskola.at/external-education.json
+A foglalkozáskatalógusban 65 program böngészhető: 29 BMI- és partnerprogram és 36 külső oktatási program az AMAPED, illetve a Wiener Ungarischer Schulverein kínálatából. A 36 külső program közül 16-nál ellenőrzött számszerű korosztály van, így ezek szerepelhetnek a korosztályos ajánlásokban. Az egyszeri események ebben a számban nem szerepelnek. Az órarendet és a részvételt a szervezőnél kell ellenőrizni: https://programvalaszto.magyariskola.at/foglalkozasok.html . Külső oktatási adatok: https://programvalaszto.magyariskola.at/external-education.json .
