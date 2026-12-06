@@ -19,16 +19,26 @@ function esc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<'
 function card(id,kind,url,name,body,label,action,group){
  return '<article class="item program-card catalogue-entry" id="'+esc(id)+'" data-relationship="'+kind+'"'+(group?' data-city-group="'+esc(group)+'"':'')+(kind==='upcoming-event'?' hidden':'')+'><h3><a href="'+esc(url)+'">'+name+'</a></h3><p class="sub">'+esc(label)+'</p>'+body+'<p class="card-action"><a href="'+esc(url)+'">'+esc(action)+'</a></p></article>';
 }
+let sourceIdentities;
 function render(i){
  const grouped=Object.entries(model.sections).flatMap(([group,g])=>g.rows.map(([id,org,url,names,desc])=>({id:'city-'+id,kind:'city-programme',group,url,title:esc(names[i]),body:'<p>'+esc(desc[i])+'</p>',label:org+' · '+model.title[i],action:model.terms[i]})));
  const source=read(eventsFiles[i]);
- const events=[...source.matchAll(/<a class="hero-featured-item" href="(https:\/\/www\.magyariskola\.at\/event-details\/([a-z0-9-]+))" hidden>\s*<span class="hero-featured-date">([^\n]+)<\/span>\s*<strong>([^<]+)<\/strong>\s*<span>([^<]+)<\/span>/g)].map(([,url,id,times,title,desc])=>{
+ const events=[...source.matchAll(/<a class="hero-featured-item" href="(https:\/\/[^"]+)"(?: data-event-id="([a-z0-9-]+)")? hidden>\s*<span class="hero-featured-date">([^\n]+)<\/span>\s*<strong>([^<]+)<\/strong>\s*<span>([^<]+)<\/span>/g)].map(([,url,externalId,times,title,desc])=>{
+  const authority=new URL(url);
+  const localMatch=authority.hostname==='www.magyariskola.at'&&authority.pathname.match(/^\/event-details\/([a-z0-9-]+)$/);
+  const providerId={'amaped.at':'amaped','ungarischlernen.at':'schoolverein'}[authority.hostname];
+  const id=localMatch?localMatch[1]:externalId;
+  assert.ok(localMatch?!externalId:providerId&&externalId?.startsWith(providerId+'-')&&authority.pathname!=='/',url);
+  assert.ok(!authority.username&&!authority.password&&!authority.search&&!authority.hash,id);
   const slots=[...times.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
   assert(slots.length&&slots.map(m=>m[0]).join('')===times,id);
   slots.forEach(([,iso])=>assert(Number.isFinite(dates(iso))&&/T\d\d:\d\d:\d\d[+-]\d\d:\d\d$/.test(iso),id));
+  if(externalId)assert.ok(slots[0][1].startsWith(externalId.slice(-10)+'T'),id);
   return {id:'event-'+id,kind:'upcoming-event',url,title,body:'<p class="hero-featured-date">'+times+'</p><p>'+desc+'</p>',label:labels[i],action:actions[i]};
  });
  assert.equal(events.length,(source.match(/<a class="hero-featured-item"/g)||[]).length,eventsFiles[i]);
+ const identity=events.map(({id,body})=>[id,[...body.matchAll(/datetime="([^"]+)"/g)].map(m=>m[1])]);
+ if(i===0)sourceIdentities=identity;else assert.deepEqual(identity,sourceIdentities,eventsFiles[i]+': event dates across translations');
  const all=grouped.concat(events);
  assert.equal(new Set(all.map(x=>x.id)).size,all.length);
  all.sort((a,b)=>collators[i].compare(a.title,b.title));
