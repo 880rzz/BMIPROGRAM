@@ -95,6 +95,33 @@ for(const width of [320,390,430]){
  }
  await headerContext.close();
 }
+for(const width of [320,390,768,1440]){
+ const context=await browser.newContext({viewport:{width,height:900}});
+ const page=await context.newPage();
+ for(const path of ['/','/de/','/en/']){
+  await page.goto(base+path,{waitUntil:'networkidle',timeout:30000});
+  const result=await page.evaluate(()=>{
+   const banner=document.querySelector('.finder-banner');
+   const photo=banner.querySelector('.finder-photo img');
+   const copy=banner.querySelector('.finder-banner-copy');
+   const box=banner.getBoundingClientRect();
+   const panel=copy.getBoundingClientRect();
+   const image=photo.getBoundingClientRect();
+   const holders=[...banner.querySelectorAll('.finder-wordmark,.finder-banner-copy h1,.finder-features')].map(e=>[e.scrollWidth,e.clientWidth]);
+   const links=[...banner.querySelectorAll('.finder-features a')];
+   return {stacked:image.top>panel.top+20,image:photo.complete&&photo.naturalWidth>0,
+     internalFit:holders.every(([w,c])=>w<=c+2),width:box.width,
+     pageFit:document.documentElement.scrollWidth<=document.documentElement.clientWidth+2,
+     featureLinks:links.length,unique:new Set(links.map(a=>a.href)).size,
+     hasDisclosure:/AI|KI/.test(banner.querySelector('figcaption').textContent),
+     foreground:getComputedStyle(banner.querySelector('h1')).color};
+  });
+  if(!result.image||!result.pageFit||!result.internalFit||result.stacked!==(width<=760)||result.featureLinks!==4||result.unique!==4||!result.hasDisclosure||result.foreground!=='rgb(18, 45, 85)'){
+   console.error('FINDER_COVER_E2E_FAIL',width,path,result);failed=true;
+  }
+ }
+ await context.close();
+}
 const featuredDates = [
   '2026-12-06T17:00:00+01:00',
   '2026-12-07T18:00:00+01:00',
