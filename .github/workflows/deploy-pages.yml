@@ -152,7 +152,7 @@ jobs:
           const key=process.env.GOOGLE_ROUTES_API_KEY||'';
           fs.writeFileSync('_site/routes-config.js', `(function(){\n'use strict';\nwindow.BMI_GOOGLE_ROUTES_API_KEY=${JSON.stringify(key)};\nwindow.BMI_PRECISE_ROUTING_PROVIDER='google-routes';\n})();\n`);
           NODE
-          for html in _site/*.html; do
+          for html in _site/*.html _site/de/*.html _site/en/*.html; do
             sed -E -i "s#styles\.css\?v=[^\"']+#styles.css?v=${short_sha}#g; s#ui-20260821\.css\?v=[^\"']+#ui-20260821.css?v=${short_sha}#g; s#recommendation-polish\.css\?v=[^\"']+#recommendation-polish.css?v=${short_sha}#g; s#data\.js\?v=[^\"']+#data.js?v=${short_sha}#g; s#app\.js\?v=[^\"']+#app.js?v=${short_sha}#g; s#privacy-runtime\.js\?v=[^\"']+#privacy-runtime.js?v=${short_sha}#g; s#route-map\.js\?v=[^\"']+#route-map.js?v=${short_sha}#g; s#address-autocomplete\.js\?v=[^\"']+#address-autocomplete.js?v=${short_sha}#g; s#catalog\.js\?v=[^\"']+#catalog.js?v=${short_sha}#g; s#zenebona-program\.js\?v=[^\"']+#zenebona-program.js?v=${short_sha}#g; s#whatsapp-widget\.js\?v=[^\"']+#whatsapp-widget.js?v=${short_sha}#g; s#finder-runtime\.js\?v=[^\"']+#finder-runtime.js?v=${short_sha}#g" "$html"
           done
           sed -E -i "s#wizard-responsive\.css\?v=[^\"']+#wizard-responsive.css?v=${short_sha}#g; s#wizard-anchor\.js\?v=[^\"']+#wizard-anchor.js?v=${short_sha}#g; s#result-actions\.js\?v=[^\"']+#result-actions.js?v=${short_sha}#g; s#routes-config\.js\?v=[^\"']+#routes-config.js?v=${short_sha}#g; s#transit-routing\.js\?v=[^\"']+#transit-routing.js?v=${short_sha}#g; s#google-routes\.js\?v=[^\"']+#google-routes.js?v=${short_sha}#g; s#result-travel-polish\.js\?v=[^\"']+#result-travel-polish.js?v=${short_sha}#g" _site/finder-runtime.js
