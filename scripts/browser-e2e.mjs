@@ -128,6 +128,7 @@ const featuredSchedule = [
   ['amaped-adventi-butykolde-2026-12-08','2026-12-08T15:00:00+01:00'],
   ['adventi-bazar-2026','2026-12-13T15:00:00+01:00'],
   ['amaped-karacsonyi-butykolde-2026-12-15','2026-12-15T16:00:00+01:00'],
+  ['taltos-dob-es-oromzene-januar-10','2027-01-10T10:00:00+01:00'],
   ['lola-alomkepei-becsi-magyar-musical-tarsulat-mamut','2027-01-24T14:30:00+01:00']
 ];
 for (const path of ['/', '/en/', '/de/']) {
