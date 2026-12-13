@@ -203,8 +203,13 @@ for (const path of ['/foglalkozasok.html','/en/programs.html','/de/programs.html
   await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
   const firstSeriesEventRemoved=await page.locator('#event-amaped-adventi-butykolde-2026-12-08:not([hidden])').count()===0;
   const secondSeriesEventKept=await page.locator('#event-amaped-karacsonyi-butykolde-2026-12-15:not([hidden])').count()===1;
-  if(combined.total!==81||combined.city!==11||combined.events!==5||!combined.sorted||combined.ids!==81||combined.size>40||combined.blue!=='#0B5E81'||cityOnly!==11||cityAfterReload!==11||upcomingOnly!==5||remaining!==4||nextProvider!==2||!firstSeriesEventRemoved||!secondSeriesEventKept){
-    console.error('UNIFIED_CATALOGUE_E2E_FAIL',path,{combined,cityOnly,cityAfterReload,upcomingOnly,remaining,nextProvider,firstSeriesEventRemoved,secondSeriesEventKept});failed=true;
+  const taltosCard=page.locator('#event-taltos-dob-es-oromzene-januar-10:not([hidden])');
+  const januaryEventLinked=await taltosCard.locator('a[href="https://www.magyariskola.at/event-details/taltos-dob-es-oromzene-januar-10"]').count()>0;
+  await page.clock.setSystemTime(new Date('2027-01-10T10:00:00+01:00'));
+  await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
+  const januaryEventExpired=await taltosCard.count()===0;
+  if(combined.total!==82||combined.city!==11||combined.events!==6||!combined.sorted||combined.ids!==82||combined.size>40||combined.blue!=='#0B5E81'||cityOnly!==11||cityAfterReload!==11||upcomingOnly!==6||remaining!==5||nextProvider!==2||!firstSeriesEventRemoved||!secondSeriesEventKept||!januaryEventLinked||!januaryEventExpired){
+    console.error('UNIFIED_CATALOGUE_E2E_FAIL',path,{combined,cityOnly,cityAfterReload,upcomingOnly,remaining,nextProvider,firstSeriesEventRemoved,secondSeriesEventKept,januaryEventLinked,januaryEventExpired});failed=true;
   }
   await page.locator('#filters [data-filter="external-education"]').click();
   const visible=await page.locator('#programList .program-card:not([hidden])').count();
