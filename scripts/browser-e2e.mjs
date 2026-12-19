@@ -129,7 +129,8 @@ const featuredSchedule = [
   ['adventi-bazar-2026','2026-12-13T15:00:00+01:00'],
   ['amaped-karacsonyi-butykolde-2026-12-15','2026-12-15T16:00:00+01:00'],
   ['taltos-dob-es-oromzene-januar-10','2027-01-10T10:00:00+01:00'],
-  ['lola-alomkepei-becsi-magyar-musical-tarsulat-mamut','2027-01-24T14:30:00+01:00']
+  ['lola-alomkepei-becsi-magyar-musical-tarsulat-mamut','2027-01-24T14:30:00+01:00'],
+  ['taltos-dob-es-oromzene-februar-27','2027-02-27T15:00:00+01:00']
 ];
 for (const path of ['/', '/en/', '/de/']) {
   const page = await ctx.newPage();
@@ -208,8 +209,13 @@ for (const path of ['/foglalkozasok.html','/en/programs.html','/de/programs.html
   await page.clock.setSystemTime(new Date('2027-01-10T10:00:00+01:00'));
   await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
   const januaryEventExpired=await taltosCard.count()===0;
-  if(combined.total!==82||combined.city!==11||combined.events!==6||!combined.sorted||combined.ids!==82||combined.size>40||combined.blue!=='#0B5E81'||cityOnly!==11||cityAfterReload!==11||upcomingOnly!==6||remaining!==5||nextProvider!==2||!firstSeriesEventRemoved||!secondSeriesEventKept||!januaryEventLinked||!januaryEventExpired){
-    console.error('UNIFIED_CATALOGUE_E2E_FAIL',path,{combined,cityOnly,cityAfterReload,upcomingOnly,remaining,nextProvider,firstSeriesEventRemoved,secondSeriesEventKept,januaryEventLinked,januaryEventExpired});failed=true;
+  const februaryCard=page.locator('#event-taltos-dob-es-oromzene-februar-27:not([hidden])');
+  const februaryEventLinked=await februaryCard.locator('a[href="https://www.magyariskola.at/event-details/taltos-dob-es-oromzene-februar-27"]').count()>0;
+  await page.clock.setSystemTime(new Date('2027-02-27T15:00:00+01:00'));
+  await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
+  const februaryEventExpired=await februaryCard.count()===0;
+  if(combined.total!==83||combined.city!==11||combined.events!==7||!combined.sorted||combined.ids!==83||combined.size>40||combined.blue!=='#0B5E81'||cityOnly!==11||cityAfterReload!==11||upcomingOnly!==7||remaining!==6||nextProvider!==2||!firstSeriesEventRemoved||!secondSeriesEventKept||!januaryEventLinked||!januaryEventExpired||!februaryEventLinked||!februaryEventExpired){
+    console.error('UNIFIED_CATALOGUE_E2E_FAIL',path,{combined,cityOnly,cityAfterReload,upcomingOnly,remaining,nextProvider,firstSeriesEventRemoved,secondSeriesEventKept,januaryEventLinked,januaryEventExpired,februaryEventLinked,februaryEventExpired});failed=true;
   }
   await page.locator('#filters [data-filter="external-education"]').click();
   const visible=await page.locator('#programList .program-card:not([hidden])').count();
