@@ -25,13 +25,17 @@ const files = [
 ];
 for (const name of files) {
   const content = fs.readFileSync(name, 'utf8');
-  assert(!content.includes(legacySchool), 'Legacy BMI school id remains in ' + name);
+  // Historical school URI is allowed only as a sameAs alias, never an entity @id or relation target.
+  const nonAliasContent = content.replace(/(?:['"]sameAs['"]|\bsameAs)\s*:\s*\[[^\]]*\]/g, '');
+  assert(!nonAliasContent.includes(legacySchool), 'Legacy BMI school id outside its sameAs alias remains in ' + name);
 }
 for (const name of files.filter(f => /\.(json|jsonld)$/.test(f))) {
   JSON.parse(fs.readFileSync(name, 'utf8'));
 }
 const graph = JSON.parse(fs.readFileSync('entity.jsonld', 'utf8'))['@graph'];
 assert.equal(graph.filter(x => x['@id'] === SCHOOL).length, 1, 'BMI entity should have one stable @id');
+assert(graph.find(x=>x['@id']===SCHOOL)?.sameAs?.includes(legacySchool), 'Historical ID retained only as sameAs alias');
+assert(graph.find(x=>x['@id']===SCHOOL)?.sameAs?.includes('https://www.wikidata.org/wiki/Q141274560'), 'Canonical Wikidata ID missing');
 assert(graph.find(x => x['@id'] === SCHOOL)?.parentOrganization?.['@id'] === FEDERATION,
   'The real parent organization must remain separate and linked');
 const programs = JSON.parse(fs.readFileSync('programs.json', 'utf8'));
