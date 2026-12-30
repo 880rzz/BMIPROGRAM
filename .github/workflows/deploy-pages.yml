@@ -210,6 +210,7 @@ jobs:
           E2E_BASE=http://127.0.0.1:4173 node scripts/browser-e2e.mjs
           E2E_BASE=http://127.0.0.1:4173 node scripts/browser-language-widget.mjs
           E2E_BASE=http://127.0.0.1:4173 node scripts/browser-jubilee.mjs
+          E2E_BASE=http://127.0.0.1:4173 node scripts/browser-donation.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
@@ -306,6 +307,7 @@ jobs:
           E2E_BASE="${PRODUCTION_URL%/}" node scripts/browser-e2e.mjs
           E2E_BASE="${PRODUCTION_URL%/}" node scripts/browser-language-widget.mjs
           E2E_BASE="${PRODUCTION_URL%/}" node scripts/browser-jubilee.mjs
+          E2E_BASE="${PRODUCTION_URL%/}" node scripts/browser-donation.mjs
       - name: Release complete
         run: |
           echo "EXACT-LIVE: ${GITHUB_SHA} passed data integrity, source reality, default-private consent, optional Google Routes precision, exact deploy and production browser E2E."
