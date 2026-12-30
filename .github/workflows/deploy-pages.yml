@@ -3,6 +3,7 @@ name: Deploy BMIPROGRAM to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -14,7 +15,7 @@ env:
   PRODUCTION_URL: https://programvalaszto.magyariskola.at
 
 concurrency:
-  group: bmi-production
+  group: bmi-production-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
   cancel-in-progress: true
 
 jobs:
@@ -112,8 +113,8 @@ jobs:
           ! grep -Fq '## Zenebona canonical rekord' llms-full.txt
           for html in index.html foglalkozasok.html korosztalyok.html gyik.html; do
             grep -Fq 'viewport-fit=cover' "$html"
-            grep -Fq 'bmi-header-logo.png' "$html"
-            grep -Fq 'bmi_blue_round_rgb_logo.svg' "$html"
+            grep -Fq 'bmi-jubilee-green-gold.svg' "$html"
+            grep -Fq 'class="bmi-jubilee-ribbon"' "$html"
             grep -Fq 'Délutáni és hétvégi foglalkozások · 2026 / 2027' "$html"
             grep -Fq 'whatsapp-widget.js?v=' "$html"
             grep -Fq 'marketing@kozpontiszovetseg.at' "$html"
@@ -137,7 +138,7 @@ jobs:
       - name: Build immutable Pages artifact
         shell: bash
         env:
-          GOOGLE_ROUTES_API_KEY: ${{ secrets.GOOGLE_ROUTES_API_KEY }}
+          GOOGLE_ROUTES_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GOOGLE_ROUTES_API_KEY || '' }}
         run: |
           set -euo pipefail
           rm -rf _site && mkdir _site
@@ -208,11 +209,14 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           E2E_BASE=http://127.0.0.1:4173 node scripts/browser-e2e.mjs
           E2E_BASE=http://127.0.0.1:4173 node scripts/browser-language-widget.mjs
+          E2E_BASE=http://127.0.0.1:4173 node scripts/browser-jubilee.mjs
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: _site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     environment:
@@ -289,7 +293,7 @@ jobs:
           for path in / /foglalkozasok.html /korosztalyok.html /gyik.html; do
             page="$(fetch "${path}")"
             grep -Fq 'viewport-fit=cover' <<<"${page}"
-            grep -Fq 'bmi-header-logo.png' <<<"${page}"
+            grep -Fq 'bmi-jubilee-green-gold.svg' <<<"${page}"
             grep -Fq 'whatsapp-widget.js?v=' <<<"${page}"
             grep -Fq 'Privát működés' <<<"${page}"
           done
@@ -301,6 +305,7 @@ jobs:
           npx playwright install --with-deps chromium
           E2E_BASE="${PRODUCTION_URL%/}" node scripts/browser-e2e.mjs
           E2E_BASE="${PRODUCTION_URL%/}" node scripts/browser-language-widget.mjs
+          E2E_BASE="${PRODUCTION_URL%/}" node scripts/browser-jubilee.mjs
       - name: Release complete
         run: |
           echo "EXACT-LIVE: ${GITHUB_SHA} passed data integrity, source reality, default-private consent, optional Google Routes precision, exact deploy and production browser E2E."

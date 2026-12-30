@@ -47,7 +47,7 @@ assert(ui.includes(':focus-visible'),'Keyboard focus contract missing.');
 
 // Hero source identity and copy.
 assert(home.includes('<div class="hero-identity">'),'Homepage hero identity wrapper missing.');
-assert(home.includes('<div class="hero-mark"><img src="logo.png" alt="Bécsi Magyar Iskola"'),'Official BMI logo missing from hero.');
+assert(home.includes('<div class="hero-mark"><img src="bmi-jubilee-green-gold.svg" alt="Bécsi Magyar Iskola – zöld-arany jubileumi logó, 1987–2027"'),'Official BMI logo missing from hero.');
 assert(home.includes('<span class="hero-school-name">Bécsi Magyar Iskola</span>'),'Hero school name missing.');
 assert(home.includes('<span class="hero-founded headline-accent">alapítva 1987</span>'),'Accent founding label missing.');
 assert(home.includes('<span class="eyebrow">2026 / 2027-es tanév</span>'),'School-year label missing from hero identity.');

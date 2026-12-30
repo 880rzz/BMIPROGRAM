@@ -51,7 +51,7 @@ const shellSubtitle='Délutáni és hétvégi foglalkozások · 2026 / 2027';
 publicPages.forEach((page,i)=>{
  assert(page.includes(shellSubtitle),`Shared header subtitle missing page ${i+1}`);
  assert(page.includes('hero-identity')&&page.includes('hero-school-name')&&page.includes('hero-founded'),`Shared hero identity missing page ${i+1}`);
- assert(page.includes('<div class="hero-mark"><img src="bmi_blue_round_rgb_logo.svg"'),`Hero source shell missing page ${i+1}`);
+ assert(page.includes('<div class="hero-mark"><img src="bmi-jubilee-green-gold.svg"'),`Hero source shell missing page ${i+1}`);
  ['Foglalkozásválasztó','Összes foglalkozás','Korosztályok','Kérdések','1987–2027 · 40 éves BMI','Tanévbeszámoló'].forEach(label=>assert(page.includes(label),`Shared navigation item ${label} missing page ${i+1}`));
  assert(page.includes('whatsapp-widget.js?v='),`Hungarian education menu runtime missing page ${i+1}`);
  assert(page.includes('marketing@kozpontiszovetseg.at'),`Error email missing page ${i+1}`);
@@ -66,7 +66,7 @@ assert(whatsapp.includes('bmi-language-widget')&&whatsapp.includes('Magyar nyelv
 ['iskola-baden','aspern','seestadt','schweden-1','schweden-2'].forEach(id=>assert(whatsapp.includes(id),`Featured Hungarian language group missing: ${id}`));
 assert(whatsapp.includes('Bécs 1. kerület · Schwedenplatz')&&whatsapp.includes('Bécs · Aspern')&&whatsapp.includes('Bécs · Seestadt')&&whatsapp.includes("place:'Baden'"),'Location grouping missing from Hungarian education menu.');
 assert(whatsapp.includes('https://www.magyariskola.at/magyar-nyelv-oktatás-bécs'),'Canonical Hungarian language landing page missing from floating menu.');
-assert(whatsapp.includes("img.src='bmi-hero-original.png'")&&!whatsapp.includes("img.src='bmi_blue_round_rgb_logo.svg'"),'Language/runtime must restore the original BMI hero logo.');
+assert(whatsapp.includes("img.src='bmi-jubilee-green-gold.svg'")&&!whatsapp.includes("img.src='bmi_blue_round_rgb_logo.svg'"),'Language/runtime must retain the official BMI jubilee artwork.');
 assert(whatsapp.includes('opcionális térképes és pontos útvonal-hozzájárulással')&&whatsapp.includes('Google Maps Platform Routes'),'Consent-aware precise-routing trust copy missing.');
 assert(finderRuntime.includes('wizard-responsive.css?v=')&&finderRuntime.includes('wizard-anchor.js?v=')&&finderRuntime.includes('result-actions.js?v=')&&finderRuntime.includes('routes-config.js?v=')&&finderRuntime.includes('transit-routing.js?v=')&&finderRuntime.includes('google-routes.js?v=')&&finderRuntime.includes('result-travel-polish.js?v='),'Finder runtime loaders missing.');
 assert(sharedCss.includes('.hero-identity')&&sharedCss.includes('.site-head .head-in')&&sharedCss.includes('.hero h1')&&sharedCss.includes('text-wrap:balance'),'Unified responsive shell/heading polish missing from shared stylesheet.');
@@ -86,7 +86,7 @@ assert(actions.includes('result-action-grid')&&actions.includes('has-long-action
 assert(uxRules.includes('Functional block hierarchy')&&uxRules.includes('Mobile scaling')&&uxRules.includes('Action buttons')&&uxRules.includes('Privacy and trust')&&uxRules.includes('Release protection'),'Persistent UX/privacy rules missing.');
 assert(wizardAnchor.includes("observer.observe(root,{childList:true,subtree:false})"),'Wizard anchor must observe direct view replacements only.');
 assert(wizardAnchor.includes('scrollToCurrentBlock')&&wizardAnchor.includes('.site-head'),'Wizard anchor/header offset missing.');
-console.log('PASS: default-private finder with Hungarian education floating menu, explicit map/routing consent, original BMI hero logo runtime, max-three address suggestions, real map, optional Google Routes precision and responsive result actions.');
+console.log('PASS: default-private finder with Hungarian education floating menu, explicit map/routing consent, official BMI jubilee logo runtime, max-three address suggestions, real map, optional Google Routes precision and responsive result actions.');
 
 const educationArticle='https://www.becsinaplo.at/post/tobb-mint-egyesuleti-iskolak-a-magyaroktatas-uj-utjai-becsben';
 for(const [path,city] of [['index.html','foglalkozasok.html'],['de/index.html','programs.html'],['en/index.html','programs.html']]){
