@@ -4,6 +4,8 @@
     {
       "@type": "EducationalOrganization",
       "@id": "https://www.magyariskola.at/#organization",
+      "parentOrganization" : {"@id":"https://www.kozpontiszovetseg.at/#organization"},
+      "logo" : "https://static.wixstatic.com/media/b0aee1_8c7af2661f7141779e501bb60867415c~mv2.png",
       "name": "Bécsi Magyar Iskola",
       "alternateName": [
         "BMI",
@@ -12,9 +14,7 @@
       "url": "https://www.magyariskola.at/",
       "foundingDate": "1987",
       "description": "A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.",
-      "sameAs": [
-        "https://hu.wikipedia.org/wiki/Bécsi_Magyar_Iskola"
-      ]
+      "sameAs": ["https://hu.wikipedia.org/wiki/Bécsi_Magyar_Iskola","https://www.wikidata.org/wiki/Q141274560","https://www.magyariskola.at/#school"]
     },
     {
       "@type": "ItemList",

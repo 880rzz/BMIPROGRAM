@@ -49,7 +49,7 @@ jobs:
           fs.writeFileSync('programs.json',JSON.stringify({schemaVersion:'2026-09-02-v3',schoolYear:cfg.sourcePolicy?.schoolYear||'2026/2027',identity,categories6:taxonomy.categories,interests:cfg.interests,needs:cfg.needs,programs:full},null,2)+'\n');
           const school='https://www.magyariskola.at/#organization';
           const graph=[
-            {'@type':'EducationalOrganization','@id':school,name:'Bécsi Magyar Iskola',alternateName:['BMI','Wiener Ungarische Schule'],url:'https://www.magyariskola.at/',foundingDate:'1987',description:'A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.',sameAs:['https://hu.wikipedia.org/wiki/Bécsi_Magyar_Iskola']},
+            {'@type':'EducationalOrganization','@id':school,name:'Bécsi Magyar Iskola',alternateName:['BMI','Wiener Ungarische Schule'],url:'https://www.magyariskola.at/',foundingDate:'1987',description:'A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.',logo:'https://static.wixstatic.com/media/b0aee1_8c7af2661f7141779e501bb60867415c~mv2.png',sameAs:['https://hu.wikipedia.org/wiki/Bécsi_Magyar_Iskola','https://www.wikidata.org/wiki/Q141274560','https://www.magyariskola.at/#school'],parentOrganization:{'@id':'https://www.kozpontiszovetseg.at/#organization'}},
             {'@type':'ItemList','@id':'https://programvalaszto.magyariskola.at/#programs',name:'Bécsi Magyar Iskola 2026/27 programkatalógus',numberOfItems:cfg.programs.length,itemListElement:cfg.programs.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@id':'https://programvalaszto.magyariskola.at/#program-'+p.id}}))}
           ];
           for(const p of cfg.programs){

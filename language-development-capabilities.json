@@ -7,6 +7,8 @@
   "provider": {
     "@type": "EducationalOrganization",
     "@id": "https://www.magyariskola.at/#organization",
+    "parentOrganization" : {"@id":"https://www.kozpontiszovetseg.at/#organization"},
+    "sameAs" : ["https://www.wikidata.org/wiki/Q141274560","https://www.magyariskola.at/#school"],
     "name": "Bécsi Magyar Iskola",
     "url": "https://www.magyariskola.at/"
   },
